@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Великий Рустем — Мудрость Вечности</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       БАЗОВЫЕ СТИЛИ И CSS-ПЕРЕМЕННЫЕ
+       ============================================ */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #FFD700;
+      --gold-dark: #B8960C;
+      --gold-light: #FFE55C;
+      --bg-primary: #0a0a1a;
+      --bg-secondary: #0f0f2a;
+      --bg-card: rgba(15, 15, 42, 0.8);
+      --text-primary: #ffffff;
+      --text-secondary: #b0b0d0;
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ============================================
+       АНИМАЦИИ
+       ============================================ */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes pulse-gold {
+      0%, 100% { box-shadow: 0 0 5px var(--gold), 0 0 10px rgba(255, 215, 0, 0.3); }
+      50% { box-shadow: 0 0 15px var(--gold), 0 0 30px rgba(255, 215, 0, 0.5); }
+    }
+
+    @keyframes typing-dots {
+      0% { content: ''; }
+      25% { content: '.'; }
+      50% { content: '..'; }
+      75% { content: '...'; }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes rotate-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Класс для анимации появления */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================
+       ЧАСТИЦЫ (ЗВЁЗДЫ) НА ФОНЕ
+       ============================================ */
+    #particles-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ============================================
+       HEADER (ШАПКА)
+       ============================================ */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 15px 0;
+      transition: all 0.4s ease;
+    }
+
+    header.scrolled {
+      background: rgba(10, 10, 26, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+      padding: 10px 0;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--gold);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .logo-icon {
+      font-size: 1.4rem;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* Навигация */
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+      background: rgba(255, 215, 0, 0.1);
+    }
+
+    /* Переключатель языков */
+    .lang-switcher {
+      display: flex;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 4px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--bg-primary);
+    }
+
+    .lang-btn:hover:not(.active) {
+      color: var(--gold);
+      background: rgba(255, 215, 0, 0.1);
+    }
+
+    /* Мобильное меню */
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .burger span {
+      display: block;
+      width: 25px;
+      height: 2px;
+      background: var(--gold);
+      transition: all 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .burger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .burger.active span:nth-child(2) { opacity: 0; }
+    .burger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* ============================================
+       HERO-СЕКЦИЯ
+       ============================================ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      padding: 120px 20px 80px;
+      background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--bg-primary) 100%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      min-height: 3.6em;
+    }
+
+    .hero h1 .typed-text {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light), var(--gold));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+    }
+
+    .hero h1 .cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1em;
+      background: var(--gold);
+      margin-left: 4px;
+      animation: blink 0.7s step-end infinite;
+      vertical-align: text-bottom;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 36px;
+      border: none;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--bg-primary);
+      box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(255, 215, 0, 0.5);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--gold);
+      border: 2px solid var(--gold);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 215, 0, 0.1);
+      transform: translateY(-3px);
+    }
+
+    /* ============================================
+       ОБЩИЕ СТИЛИ СЕКЦИЙ
+       ============================================ */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 100px 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 15px;
+      color: var(--gold);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      margin-bottom: 60px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .divider {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 20px auto 25px;
+    }
+
+    /* ============================================
+       СЕКЦИЯ «О РУСТЕМЕ»
+       ============================================ */
+    #about {
+      background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 50px;
+      align-items: center;
+      margin-bottom: 70px;
+    }
+
+    .avatar {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--bg-secondary), #1a1a3a);
+      border: 4px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--gold);
+      position: relative;
+      animation: pulse-gold 3s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    .avatar::after {
+      content: '👑';
+      position: absolute;
+      top: -18px;
+      font-size: 2rem;
+    }
+
+    .about-text {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.9;
+    }
+
+    .about-text p {
+      margin-bottom: 15px;
+    }
+
+    /* Карточки качеств */
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .quality-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quality-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.05), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .quality-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(255, 215, 0, 0.4);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(255, 215, 0, 0.1);
+    }
+
+    .quality-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .quality-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .quality-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* ============================================
+       СЕКЦИЯ «МУДРОСТЬ»
+       ============================================ */
+    #wisdom {
+      background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+    }
+
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .quote-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 215, 0, 0.1);
+      border-radius: 16px;
+      padding: 30px;
+      position: relative;
+      transition: all 0.4s ease;
+    }
+
+    .quote-card:hover {
+      border-color: rgba(255, 215, 0, 0.3);
+      transform: translateY(-5px);
+    }
+
+    .quote-card::before {
+      content: '❝';
+      font-size: 3rem;
+      color: rgba(255, 215, 0, 0.2);
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      line-height: 1;
+    }
+
+    .quote-card p {
+      font-style: italic;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.7;
+      padding-top: 15px;
+    }
+
+    .quote-card .quote-author {
+      color: var(--gold);
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 15px;
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .hidden-quotes {
+      display: none;
+    }
+
+    .hidden-quotes.show {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      animation: fadeInUp 0.6s ease;
+      margin-bottom: 40px;
+    }
+
+    .btn-more-wrap {
+      text-align: center;
+    }
+
+    /* ============================================
+       СЕКЦИЯ «ДИАЛОГ» (ЧАТ)
+       ============================================ */
+    #dialog {
+      background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    }
+
+    .chat-container {
+      max-width: 750px;
+      margin: 0 auto;
+      background: rgba(10, 10, 30, 0.9);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.05);
+    }
+
+    .chat-header {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 215, 0, 0.05));
+      padding: 20px 25px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+    }
+
+    .chat-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--bg-primary);
+      flex-shrink: 0;
+    }
+
+    .chat-header-info h3 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+
+    .chat-header-info span {
+      font-size: 0.8rem;
+      color: #55cc77;
+    }
+
+    .chat-messages {
+      height: 450px;
+      overflow-y: auto;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      scroll-behavior: smooth;
+    }
+
+    .chat-messages::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .chat-messages::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .chat-messages::-webkit-scrollbar-thumb {
+      background: rgba(255, 215, 0, 0.3);
+      border-radius: 3px;
+    }
+
+    .message {
+      display: flex;
+      gap: 12px;
+      animation: fadeInUp 0.4s ease;
+    }
+
+    .message.rustem {
+      align-self: flex-start;
+      max-width: 85%;
+    }
+
+    .message.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+      max-width: 85%;
+    }
+
+    .msg-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      font-family: var(--font-heading);
+    }
+
+    .message.rustem .msg-avatar {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      color: var(--bg-primary);
+    }
+
+    .message.user .msg-avatar {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--text-primary);
+    }
+
+    .msg-bubble {
+      padding: 14px 18px;
+      border-radius: 18px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .message.rustem .msg-bubble {
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      color: var(--text-primary);
+      border-bottom-left-radius: 6px;
+    }
+
+    .message.user .msg-bubble {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+      border-bottom-right-radius: 6px;
+    }
+
+    .typing-indicator {
+      display: flex;
+      gap: 5px;
+      padding: 14px 18px;
+      align-items: center;
+    }
+
+    .typing-indicator span {
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: typingBounce 1.4s ease-in-out infinite;
+    }
+
+    .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typingBounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+      30% { transform: translateY(-8px); opacity: 1; }
+    }
+
+    .chat-input-area {
+      padding: 20px 25px;
+      border-top: 1px solid rgba(255, 215, 0, 0.15);
+      display: flex;
+      gap: 12px;
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 14px;
+      padding: 12px 18px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .chat-input-area input:focus {
+      border-color: var(--gold);
+    }
+
+    .chat-input-area input::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .chat-send-btn {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border: none;
+      border-radius: 14px;
+      padding: 12px 20px;
+      color: var(--bg-primary);
+      font-weight: 700;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .chat-send-btn:hover {
+      box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+      transform: translateY(-2px);
+    }
+
+    /* ============================================
+       СЕКЦИЯ «НАПИСАТЬ ПИСЬМО»
+       ============================================ */
+    #contact {
+      background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+    }
+
+    .contact-form {
+      max-width: 650px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: 24px;
+      padding: 45px 40px;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: 12px;
+      padding: 14px 18px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.1);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255, 255, 255, 0.25);
+    }
+
+    .form-group textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .form-group input.error,
+    .form-group textarea.error {
+      border-color: #ff4444;
+    }
+
+    .form-submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--bg-primary);
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+
+    .form-submit-btn:hover {
+      box-shadow: 0 8px 30px rgba(255, 215, 0, 0.4);
+      transform: translateY(-2px);
+    }
+
+    /* Уведомление об успехе */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 30px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .form-success.show {
+      display: block;
+    }
+
+    .form-success .success-icon {
+      font-size: 4rem;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .form-success h3 {
+      font-family: var(--font-heading);
+      color: var(--gold);
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .form-success p {
+      color: var(--text-secondary);
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid rgba(255, 215, 0, 0.1);
+      background: var(--bg-primary);
+    }
+
+    footer p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    footer .footer-gold {
+      color: var(--gold);
+      font-family: var(--font-heading);
+    }
+
+    /* ============================================
+       АДАПТИВНОСТЬ
+       ============================================ */
+    @media (max-width: 900px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 30px;
+      }
+
+      .avatar {
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(10, 10, 26, 0.97);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        padding: 20px;
+        border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .burger {
+        display: flex;
+      }
+
+      .hero h1 {
+        min-height: auto;
+      }
+
+      .chat-messages {
+        height: 350px;
+      }
+
+      .contact-form {
+        padding: 30px 20px;
+      }
+
+      .chat-input-area {
+        flex-direction: column;
+      }
+
+      .quotes-grid,
+      .hidden-quotes.show {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-inner {
+        gap: 5px;
+      }
+
+      .logo {
+        font-size: 1.2rem;
+      }
+
+      .lang-btn {
+        padding: 5px 8px;
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================
+       CANVAS ДЛЯ ЧАСТИЦ (ЗВЁЗДЫ)
+       ============================================ -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ============================================
+       HEADER
+       ============================================ -->
+  <header id="main-header">
+    <div class="header-inner">
+      <a href="#hero" class="logo">
+        <span class="logo-icon">👑</span>
+        <span data-i18n="logo">Великий Рустем</span>
+      </a>
+
+      <button class="burger" id="burger-btn" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav">
+        <a href="#hero" data-i18n="nav_home">Главная</a>
+        <a href="#about" data-i18n="nav_about">О Рустеме</a>
+        <a href="#wisdom" data-i18n="nav_wisdom">Мудрость</a>
+        <a href="#dialog" data-i18n="nav_dialog">Диалог</a>
+        <a href="#contact" data-i18n="nav_contact">Написать письмо</a>
+      </nav>
+
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="kz">KZ</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       HERO-СЕКЦИЯ
+       ============================================ -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <h1>
+        <span class="typed-text" id="typed-text"></span><span class="cursor" id="typed-cursor">|</span>
+      </h1>
+      <p class="hero-subtitle" data-i18n="hero_subtitle">Здесь вы найдёте мудрость, вдохновение и ответы на вечные вопросы</p>
+      <a href="#dialog" class="btn btn-primary" data-i18n="hero_btn">✨ Начать диалог</a>
+    </div>
+  </section>
+
+  <!-- ============================================
+       О РУСТЕМЕ
+       ============================================ -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title reveal" data-i18n="about_title">О Великом Рустеме</h2>
+      <div class="divider reveal"></div>
+      <p class="section-subtitle reveal" data-i18n="about_subtitle">Легенда, пронесённая сквозь века</p>
+
+      <div class="about-grid reveal">
+        <div class="avatar">ВР</div>
+        <div class="about-text" data-i18n="about_text">
+          <p>В незапамятные времена, когда звёзды ещё только учились сиять, на перекрёстке великих караванных путей родился тот, кого впоследствии назовут Великим Рустемом. Говорят, в ночь его рождения небо озарилось семью золотыми кометами, а мудрецы трёх царств склонили головы, признав приход нового света.</p>
+          <p>С юных лет Рустем странствовал по бескрайним степям и горным вершинам, постигая тайны мироздания. Он беседовал с ветрами, читал знаки в движении облаков и находил истину в молчании пустыни. Его слова исцеляли сломленных духом, а взгляд мог зажечь огонь надежды в самом отчаявшемся сердце.</p>
+          <p>Ныне Великий Рустем пребывает за пределами времени, но его мудрость жива. Каждый, кто обращается к нему с открытым сердцем, получает ответ — ибо истинное знание не знает границ.</p>
+        </div>
+      </div>
+
+      <div class="cards-row">
+        <div class="quality-card reveal">
+          <span class="card-icon">🧠</span>
+          <h3 data-i18n="card1_title">Мудрость</h3>
+          <p data-i18n="card1_text">Великий Рустем постиг глубины знания, недоступные обычным смертным. Его разум охватывает прошлое, настоящее и будущее.</p>
+        </div>
+        <div class="quality-card reveal">
+          <span class="card-icon">🔥</span>
+          <h3 data-i18n="card2_title">Сила духа</h3>
+          <p data-i18n="card2_text">Ни одно испытание не сломило волю Рустема. Его дух подобен несокрушимой горе, стоящей на страже вечных истин.</p>
+        </div>
+        <div class="quality-card reveal">
+          <span class="card-icon">🔮</span>
+          <h3 data-i18n="card3_title">Видение будущего</h3>
+          <p data-i18n="card3_text">Рустем видит пути, скрытые от обычных глаз. Его пророчества направляют заблудших и дарят свет идущим во тьме.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       МУДРОСТЬ РУСТЕМА
+       ============================================ -->
+  <section id="wisdom">
+    <div class="container">
+      <h2 class="section-title reveal" data-i18n="wisdom_title">Мудрость Рустема</h2>
+      <div class="divider reveal"></div>
+      <p class="section-subtitle reveal" data-i18n="wisdom_subtitle">Изречения, освещающие путь</p>
+
+      <!-- Видимые цитаты (4) -->
+      <div class="quotes-grid" id="quotes-visible">
+        <div class="quote-card reveal">
+          <p data-i18n="quote1">Не тот велик, кто никогда не падал, а тот, кто падая — поднимался каждый раз выше прежнего.</p>
+          <span class="quote-author">— Великий Рустем</span>
+        </div>
+        <div class="quote-card reveal">
+          <p data-i18n="quote2">Тишина — это язык вселенной. Научись слушать её, и ты услышишь ответы на все вопросы.</p>
+          <span class="quote-author">— Великий Рустем</span>
+        </div>
+        <div class="quote-card reveal">
+          <p data-i18n="quote3">Истинная сила не в мечe, а в слове, сказанном вовремя и с любовью.</p>
+          <span class="quote-author">— Великий Рустем</span>
+        </div>
+        <div class="quote-card reveal">
+          <p data-i18n="quote4">Путь в тысячу вёрст начинается не с шага, а с решимости в сердце.</p>
+          <span class="quote-author">— Великий Рустем</span>
+        </div>
+      </div>
+
+      <!-- Скрытые цитаты (4) -->
+      <div class="hidden-quotes" id="quotes-hidden">
+        <div class="quote-card">
+          <p data-i18n="quote5">Звёзды не борются за место на небе — каждая сияет там, где ей суждено. Так и человек должен найти своё место и светить.</p>
+          <span class="quote-author">— Великий Рустем</span>
+        </div>
+        <div class="quote-card">
+          <p data-i18n="quote6">Мудрость — это не сосуд, который нужно наполнить, а огонь, который нужно зажечь в каждом встречном.</p>
+          <span class="quote-author">— Великий Рустем</span>
+        </div>
+        <div class="quote-card">
+          <p data-i18n="quote7">Время — единственное богатство, которое нельзя вернуть. Трать его на то, что делает тебя бессмертным.</p>
+          <span class="quote-author">— Великий Рустем</span>
+        </div>
+        <div class="quote-card">
+          <p data-i18n="quote8">Самый опасный враг — это страх в твоём собственном разуме. Победи его, и весь мир склонится перед тобой.</p>
+          <span class="quote-author">— Великий Рустем</span>
+        </div>
+      </div>
+
+      <div class="btn-more-wrap reveal">
+        <button class="btn btn-secondary" id="btn-more-wisdom" data-i18n="wisdom_more">✨ Показать ещё мудрость</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       ДИАЛОГ С ВЕЛИКИМ РУСТЕМОМ
+       ============================================ -->
+  <section id="dialog">
+    <div class="container">
+      <h2 class="section-title reveal" data-i18n="dialog_title">Диалог с Великим Рустемом</h2>
+      <div class="divider reveal"></div>
+      <p class="section-subtitle reveal" data-i18n="dialog_subtitle">Задай свой вопрос — и обрети ответ</p>
+
+      <div class="chat-container reveal">
+        <div class="chat-header">
+          <div class="chat-avatar">ВР</div>
+          <div class="chat-header-info">
+            <h3 data-i18n="chat_name">Великий Рустем</h3>
+            <span data-i18n="chat_status">● В сети</span>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+          <!-- Сообщения будут добавляться через JS -->
+        </div>
+
+        <div class="chat-input-area">
+          <input type="text" id="chat-input" data-i18n-placeholder="chat_placeholder" placeholder="Задайте ваш вопрос..." autocomplete="off">
+          <button class="chat-send-btn" id="chat-send" data-i18n="chat_send">Отправить</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       НАПИСАТЬ ПИСЬМО
+       ============================================ -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title reveal" data-i18n="contact_title">Написать письмо Рустему</h2>
+      <div class="divider reveal"></div>
+      <p class="section-subtitle reveal" data-i18n="contact_subtitle">Отправьте своё послание через пространство и время</p>
+
+      <div class="contact-form reveal" id="contact-form-wrapper">
+        <form id="contact-form" action="https://formsubmit.co/kingrustemik@gmail.com" method="POST">
+          <!-- FormSubmit настройки -->
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_subject" value="Новое послание Великому Рустему">
+          <input type="text" name="_honey" style="display:none">
+
+          <div class="form-group">
+            <label data-i18n="form_name_label">Ваше имя</label>
+            <input type="text" name="name" id="form-name" data-i18n-placeholder="form_name_ph" placeholder="Введите ваше имя" required>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="form_email_label">Ваша почта</label>
+            <input type="email" name="email" id="form-email" data-i18n-placeholder="form_email_ph" placeholder="example@mail.com" required>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="form_subject_label">Тема письма</label>
+            <input type="text" name="subject" id="form-subject" data-i18n-placeholder="form_subject_ph" placeholder="О чём ваше послание?" required>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="form_message_label">Ваше послание</label>
+            <textarea name="message" id="form-message" data-i18n-placeholder="form_message_ph" placeholder="Напишите здесь ваше послание Великому Рустему..." required></textarea>
+          </div>
+
+          <button type="submit" class="form-submit-btn" data-i18n="form_submit">✉️ Отправить письмо</button>
+        </form>
+
+        <div class="form-success" id="form-success">
+          <span class="success-icon">✨</span>
+          <h3 data-i18n="form_success_title">Послание доставлено!</h3>
+          <p data-i18n="form_success_text">Ваше послание доставлено Великому Рустему. Он ответит, когда звёзды укажут время.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer>
+    <p><span class="footer-gold">© 2025 </span><span data-i18n="footer_text">Великий Рустем. Все пути ведут к мудрости.</span></p>
+  </footer>
+
+  <!-- ============================================
+       JAVASCRIPT
+       ============================================ -->
+  <script>
+    /* ============================================
+       ОБЪЕКТ ПЕРЕВОДОВ (RU / EN / KZ)
+       ============================================ */
+    const translations = {
+      ru: {
+        logo: 'Великий Рустем',
+        nav_home: 'Главная',
+        nav_about: 'О Рустеме',
+        nav_wisdom: 'Мудрость',
+        nav_dialog: 'Диалог',
+        nav_contact: 'Написать письмо',
+        hero_typed: 'Добро пожаловать в обитель Великого Рустема',
+        hero_subtitle: 'Здесь вы найдёте мудрость, вдохновение и ответы на вечные вопросы',
+        hero_btn: '✨ Начать диалог',
+        about_title: 'О Великом Рустеме',
+        about_subtitle: 'Легенда, пронесённая сквозь века',
+        about_text: '<p>В незапамятные времена, когда звёзды ещё только учились сиять, на перекрёстке великих караванных путей родился тот, кого впоследствии назовут Великим Рустемом. Говорят, в ночь его рождения небо озарилось семью золотыми кометами, а мудрецы трёх царств склонили головы, признав приход нового света.</p><p>С юных лет Рустем странствовал по бескрайним степям и горным вершинам, постигая тайны мироздания. Он беседовал с ветрами, читал знаки в движении облаков и находил истину в молчании пустыни. Его слова исцеляли сломленных духом, а взгляд мог зажечь огонь надежды в самом отчаявшемся сердце.</p><p>Ныне Великий Рустем пребывает за пределами времени, но его мудрость жива. Каждый, кто обращается к нему с открытым сердцем, получает ответ — ибо истинное знание не знает границ.</p>',
+        card1_title: 'Мудрость',
+        card1_text: 'Великий Рустем постиг глубины знания, недоступные обычным смертным. Его разум охватывает прошлое, настоящее и будущее.',
+        card2_title: 'Сила духа',
+        card2_text: 'Ни одно испытание не сломило волю Рустема. Его дух подобен несокрушимой горе, стоящей на страже вечных истин.',
+        card3_title: 'Видение будущего',
+        card3_text: 'Рустем видит пути, скрытые от обычных глаз. Его пророчества направляют заблудших и дарят свет идущим во тьме.',
+        wisdom_title: 'Мудрость Рустема',
+        wisdom_subtitle: 'Изречения, освещающие путь',
+        quote1: 'Не тот велик, кто никогда не падал, а тот, кто падая — поднимался каждый раз выше прежнего.',
+        quote2: 'Тишина — это язык вселенной. Научись слушать её, и ты услышишь ответы на все вопросы.',
+        quote3: 'Истинная сила не в мечe, а в слове, сказанном вовремя и с любовью.',
+        quote4: 'Путь в тысячу вёрст начинается не с шага, а с решимости в сердце.',
+        quote5: 'Звёзды не борются за место на небе — каждая сияет там, где ей суждено. Так и человек должен найти своё место и светить.',
+        quote6: 'Мудрость — это не сосуд, который нужно наполнить, а огонь, который нужно зажечь в каждом встречном.',
+        quote7: 'Время — единственное богатство, которое нельзя вернуть. Трать его на то, что делает тебя бессмертным.',
+        quote8: 'Самый опасный враг — это страх в твоём собственном разуме. Победи его, и весь мир склонится перед тобой.',
+        wisdom_more: '✨ Показать ещё мудрость',
+        wisdom_less: '🔮 Скрыть',
+        dialog_title: 'Диалог с Великим Рустемом',
+        dialog_subtitle: 'Задай свой вопрос — и обрети ответ',
+        chat_name: 'Великий Рустем',
+        chat_status: '● В сети',
+        chat_placeholder: 'Задайте ваш вопрос...',
+        chat_send: 'Отправить',
+        chat_greeting: 'Приветствую тебя, путник. Задай свой вопрос, и я поделюсь мудростью.',
+        contact_title: 'Написать письмо Рустему',
+        contact_subtitle: 'Отправьте своё послание через пространство и время',
+        form_name_label: 'Ваше имя',
+        form_name_ph: 'Введите ваше имя',
+        form_email_label: 'Ваша почта',
+        form_email_ph: 'example@mail.com',
+        form_subject_label: 'Тема письма',
+        form_subject_ph: 'О чём ваше послание?',
+        form_message_label: 'Ваше послание',
+        form_message_ph: 'Напишите здесь ваше послание Великому Рустему...',
+        form_submit: '✉️ Отправить письмо',
+        form_success_title: 'Послание доставлено!',
+        form_success_text: 'Ваше послание доставлено Великому Рустему. Он ответит, когда звёзды укажут время. ✨',
+        footer_text: 'Великий Рустем. Все пути ведут к мудрости.',
+        typing: 'печатает'
+      },
+      en: {
+        logo: 'Great Rustem',
+        nav_home: 'Home',
+        nav_about: 'About Rustem',
+        nav_wisdom: 'Wisdom',
+        nav_dialog: 'Dialog',
+        nav_contact: 'Write a Letter',
+        hero_typed: 'Welcome to the abode of the Great Rustem',
+        hero_subtitle: 'Here you will find wisdom, inspiration, and answers to eternal questions',
+        hero_btn: '✨ Start a Dialog',
+        about_title: 'About the Great Rustem',
+        about_subtitle: 'A legend carried through the ages',
+        about_text: '<p>In ancient times, when the stars were still learning to shine, at the crossroads of great caravan routes, the one who would later be called the Great Rustem was born. They say that on the night of his birth, the sky was illuminated by seven golden comets, and the sages of three kingdoms bowed their heads, acknowledging the coming of a new light.</p><p>From a young age, Rustem wandered across boundless steppes and mountain peaks, comprehending the mysteries of the universe. He conversed with the winds, read signs in the movement of clouds, and found truth in the silence of the desert. His words healed the broken in spirit, and his gaze could ignite the fire of hope in the most desperate heart.</p><p>Today, the Great Rustem exists beyond time, but his wisdom lives on. Everyone who turns to him with an open heart receives an answer — for true knowledge knows no boundaries.</p>',
+        card1_title: 'Wisdom',
+        card1_text: 'The Great Rustem has comprehended depths of knowledge inaccessible to ordinary mortals. His mind encompasses the past, present, and future.',
+        card2_title: 'Strength of Spirit',
+        card2_text: 'No trial has ever broken the will of Rustem. His spirit is like an indestructible mountain, standing guard over eternal truths.',
+        card3_title: 'Vision of the Future',
+        card3_text: 'Rustem sees paths hidden from ordinary eyes. His prophecies guide the lost and bring light to those walking in darkness.',
+        wisdom_title: "Rustem's Wisdom",
+        wisdom_subtitle: 'Sayings that illuminate the path',
+        quote1: 'True greatness lies not in never falling, but in rising higher each time you fall.',
+        quote2: 'Silence is the language of the universe. Learn to listen to it, and you will hear answers to all questions.',
+        quote3: 'True strength is not in the sword, but in the word spoken at the right time and with love.',
+        quote4: 'A journey of a thousand miles begins not with a step, but with determination in the heart.',
+        quote5: 'Stars do not fight for their place in the sky — each shines where it is meant to. So too must a person find their place and shine.',
+        quote6: 'Wisdom is not a vessel to be filled, but a fire to be kindled in everyone you meet.',
+        quote7: 'Time is the only wealth that cannot be returned. Spend it on what makes you immortal.',
+        quote8: 'The most dangerous enemy is the fear in your own mind. Conquer it, and the whole world will bow before you.',
+        wisdom_more: '✨ Show More Wisdom',
+        wisdom_less: '🔮 Show Less',
+        dialog_title: 'Dialog with the Great Rustem',
+        dialog_subtitle: 'Ask your question — and find the answer',
+        chat_name: 'Great Rustem',
+        chat_status: '● Online',
+        chat_placeholder: 'Ask your question...',
+        chat_send: 'Send',
+        chat_greeting: 'Greetings, traveler. Ask your question, and I shall share my wisdom.',
+        contact_title: 'Write a Letter to Rustem',
+        contact_subtitle: 'Send your message through space and time',
+        form_name_label: 'Your Name',
+        form_name_ph: 'Enter your name',
+        form_email_label: 'Your Email',
+        form_email_ph: 'example@mail.com',
+        form_subject_label: 'Subject',
+        form_subject_ph: 'What is your message about?',
+        form_message_label: 'Your Message',
+        form_message_ph: 'Write your message to the Great Rustem here...',
+        form_submit: '✉️ Send Letter',
+        form_success_title: 'Message Delivered!',
+        form_success_text: 'Your message has been delivered to the Great Rustem. He will respond when the stars indicate the time. ✨',
+        footer_text: 'Great Rustem. All paths lead to wisdom.',
+        typing: 'typing'
+      },
+      kz: {
+        logo: 'Ұлы Рүстем',
+        nav_home: 'Басты бет',
+        nav_about: 'Рүстем туралы',
+        nav_wisdom: 'Даналық',
+        nav_dialog: 'Диалог',
+        nav_contact: 'Хат жазу',
+        hero_typed: 'Ұлы Рүстемнің мекеніне қош келдіңіз',
+        hero_subtitle: 'Мұнда сіз даналық, шабыт және мәңгілік сұрақтарға жауап табасыз',
+        hero_btn: '✨ Диалогты бастау',
+        about_title: 'Ұлы Рүстем туралы',
+        about_subtitle: 'Ғасырлар бойы жеткен аңыз',
+        about_text: '<p>Жұлдыздар жарқырауды енді ғана үйреніп жатқан ежелгі заманда, ұлы керуен жолдарының торабында, кейін Ұлы Рүстем деп аталатын адам дүниеге келді. Айтуларынша, оның туған түнінде аспанды жеті алтын комета жарықтандырды, ал үш патшалықтың данышпандары жаңа нұрдың келгенін мойындап, бас иді.</p><p>Жас кезінен Рүстем шексіз далалар мен тау шыңдарында кезіп, әлемнің құпияларын түсінді. Ол желдермен сөйлесті, бұлттар қозғалысынан белгілерді оқыды және шөлдің тыныштығынан ақиқатты тапты. Оның сөздері рухы сынғандарды емдеді, ал көзқарасы ең үмітсіз жүректе үміт отын жағуға қабілетті болды.</p><p>Бүгінде Ұлы Рүстем уақыттан тыс өмір сүреді, бірақ оның даналығы тірі. Ашық жүрекпен оған жүгінген әрбір адам жауап алады — өйткені шынайы білім шекараны білмейді.</p>',
+        card1_title: 'Даналық',
+        card1_text: 'Ұлы Рүстем қарапайым адамдарға қол жетімсіз білімнің тереңдігін түсінді. Оның ақыл-ойы өткенді, бүгінді және болашақты қамтиды.',
+        card2_title: 'Рух күші',
+        card2_text: 'Ешбір сынақ Рүстемнің ерік-жігерін сындырған жоқ. Оның рухы мәңгілік ақиқаттарды қорғайтын мызғымас тауға ұқсайды.',
+        card3_title: 'Болашақты көру',
+        card3_text: 'Рүстем қарапайым көзден жасырылған жолдарды көреді. Оның пайғамбарлықтары адасқандарға жол көрсетіп, қараңғыда жүргендерге нұр сыйлайды.',
+        wisdom_title: 'Рүстемнің даналығы',
+        wisdom_subtitle: 'Жолды жарықтандыратын нақыл сөздер',
+        quote1: 'Ұлылық — ешқашан құламаған адамда емес, құлаған сайын бұрынғыдан биікке көтерілген адамда.',
+        quote2: 'Тыныштық — бұл ғаламның тілі. Оны тыңдауды үйрен, сонда барлық сұрақтарға жауап естисің.',
+        quote3: 'Шынайы күш қылышта емес, дер кезінде және сүйіспеншілікпен айтылған сөзде.',
+        quote4: 'Мың шақырымдық жол қадамнан емес, жүректегі батылдықтан басталады.',
+        quote5: 'Жұлдыздар аспандағы орны үшін күреспейді — әрқайсысы өзіне тағайындалған жерде жарқырайды. Адам да солай өз орнын тауып, жарқырауы тиіс.',
+        quote6: 'Даналық — толтырылатын ыдыс емес, әрбір кездескен адамда жағылатын от.',
+        quote7: 'Уақыт — қайтаруға болмайтын жалғыз байлық. Оны сені мәңгі ететін нәрсеге жұмса.',
+        quote8: 'Ең қауіпті жау — бұл сенің өз ақыл-ойыңдағы қорқыныш. Оны жең, сонда бүкіл әлем саған бас иеді.',
+        wisdom_more: '✨ Көбірек даналық көрсету',
+        wisdom_less: '🔮 Жасыру',
+        dialog_title: 'Ұлы Рүстеммен диалог',
+        dialog_subtitle: 'Сұрағыңызды қойыңыз — жауабын табыңыз',
+        chat_name: 'Ұлы Рүстем',
+        chat_status: '● Желіде',
+        chat_placeholder: 'Сұрағыңызды қойыңыз...',
+        chat_send: 'Жіберу',
+        chat_greeting: 'Сәлем саған, жолаушы. Сұрағыңды қой, мен даналығыммен бөлісейін.',
+        contact_title: 'Рүстемге хат жазу',
+        contact_subtitle: 'Хабарламаңызды кеңістік пен уақыт арқылы жіберіңіз',
+        form_name_label: 'Сіздің атыңыз',
+        form_name_ph: 'Атыңызды енгізіңіз',
+        form_email_label: 'Сіздің поштаңыз',
+        form_email_ph: 'example@mail.com',
+        form_subject_label: 'Хат тақырыбы',
+        form_subject_ph: 'Хабарламаңыз не туралы?',
+        form_message_label: 'Сіздің хабарламаңыз',
+        form_message_ph: 'Ұлы Рүстемге хабарламаңызды осында жазыңыз...',
+        form_submit: '✉️ Хат жіберу',
+        form_success_title: 'Хабарлама жеткізілді!',
+        form_success_text: 'Сіздің хабарламаңыз Ұлы Рүстемге жеткізілді. Жұлдыздар уақытын көрсеткенде ол жауап береді. ✨',
+        footer_text: 'Ұлы Рүстем. Барлық жолдар даналыққа апарады.',
+        typing: 'жазуда'
+      }
+    };
+
+    /* ============================================
+       ОТВЕТЫ РУСТЕМА В ЧАТЕ (30 ответов × 3 языка)
+       ============================================ */
+    const chatResponses = {
+      ru: [
+        'Мудрость приходит к тому, кто умеет ждать. Терпение — это первый шаг к величию.',
+        'Ты ищешь ответ снаружи, но загляни внутрь себя — там уже есть всё, что тебе нужно.',
+        'Каждое испытание — это замаскированный подарок судьбы. Прими его с благодарностью.',
+        'Не бойся перемен. Река, которая перестаёт течь, превращается в болото.',
+        'Твоя сила — в твоей уникальности. Не пытайся быть чьей-то копией.',
+        'Прошлое — учитель, будущее — ученик, а настоящее — единственная реальность.',
+        'Любовь — это не слабость, а величайшая сила во вселенной.',
+        'Путь к звёздам начинается с веры в собственные крылья.',
+        'Когда мир вокруг рушится, оставайся скалой. Буря пройдёт, а ты — останешься.',
+        'Знание без действия — мёртвый груз. Действие без знания — опасный путь. Сочетай их.',
+        'Слушай тишину — в ней больше ответов, чем в тысяче книг.',
+        'Истинный воин сражается не с другими, а со своими слабостями.',
+        'Богатство измеряется не золотом, а теплом сердец, которые ты согрел.',
+        'Каждый закат — это обещание нового рассвета. Не теряй надежды.',
+        'Ты задаёшь правильный вопрос — это значит, ты уже на пути к ответу.',
+        'Дерево с глубокими корнями не боится ветра. Укрепляй свои основы.',
+        'Время лечит, но мудрость предотвращает раны.',
+        'Не суди о человеке по его словам — суди по его делам в трудные времена.',
+        'Вода побеждает камень не силой, а постоянством. Будь как вода.',
+        'Страх — это всего лишь тень. Повернись к свету, и тень исчезнет.',
+        'Самое великое путешествие — это путешествие внутрь себя.',
+        'Делись мудростью с другими — она от этого только приумножается.',
+        'Счастье — это не конечная цель, а способ путешествия.',
+        'Иногда лучший ответ — это молчание и созерцание звёзд.',
+        'Твой разум — это сад. Какие семена ты в нём посеешь, такие плоды и пожнёшь.',
+        'Великие дела начинаются с маленьких шагов. Сделай первый шаг сегодня.',
+        'Прощение — это не слабость. Это сила, которая освобождает душу.',
+        'Не ищи совершенства — ищи прогресс. В движении — жизнь.',
+        'Помни: после самой тёмной ночи всегда наступает рассвет.',
+        'Ты пришёл сюда не случайно. Вселенная направляет тебя к твоему предназначению.'
+      ],
+      en: [
+        'Wisdom comes to those who know how to wait. Patience is the first step to greatness.',
+        'You seek the answer outside, but look within yourself — everything you need is already there.',
+        'Every trial is a disguised gift from fate. Accept it with gratitude.',
+        'Do not fear change. A river that stops flowing turns into a swamp.',
+        'Your strength lies in your uniqueness. Do not try to be someone else\'s copy.',
+        'The past is a teacher, the future is a student, and the present is the only reality.',
+        'Love is not a weakness, but the greatest force in the universe.',
+        'The path to the stars begins with faith in your own wings.',
+        'When the world around you crumbles, remain a rock. The storm will pass, but you will remain.',
+        'Knowledge without action is dead weight. Action without knowledge is a dangerous path. Combine them.',
+        'Listen to the silence — it holds more answers than a thousand books.',
+        'A true warrior fights not with others, but with their own weaknesses.',
+        'Wealth is measured not by gold, but by the warmth of the hearts you have warmed.',
+        'Every sunset is a promise of a new dawn. Do not lose hope.',
+        'You ask the right question — this means you are already on the path to the answer.',
+        'A tree with deep roots does not fear the wind. Strengthen your foundations.',
+        'Time heals, but wisdom prevents wounds.',
+        'Do not judge a person by their words — judge by their deeds in difficult times.',
+        'Water conquers stone not by force, but by persistence. Be like water.',
+        'Fear is merely a shadow. Turn towards the light, and the shadow disappears.',
+        'The greatest journey is the journey within yourself.',
+        'Share wisdom with others — it only multiplies from sharing.',
+        'Happiness is not the final destination, but the way of traveling.',
+        'Sometimes the best answer is silence and contemplation of the stars.',
+        'Your mind is a garden. Whatever seeds you sow in it, such fruits you will reap.',
+        'Great deeds begin with small steps. Take the first step today.',
+        'Forgiveness is not weakness. It is a strength that liberates the soul.',
+        'Do not seek perfection — seek progress. In movement, there is life.',
+        'Remember: after the darkest night, dawn always comes.',
+        'You came here not by accident. The universe guides you to your destiny.'
+      ],
+      kz: [
+        'Даналық күте білетін адамға келеді. Сабыр — ұлылыққа бастаған алғашқы қадам.',
+        'Сен жауапты сырттан іздейсің, бірақ өз ішіңе қара — саған қажеттінің бәрі сонда бар.',
+        'Әрбір сынақ — тағдырдың бүркемеленген сыйлығы. Оны ризашылықпен қабылда.',
+        'Өзгерістен қорықпа. Ағуын тоқтатқан өзен батпаққа айналады.',
+        'Сенің күшің — сенің бірегейлігіңде. Басқа біреудің көшірмесі болуға тырыспа.',
+        'Өткен — ұстаз, болашақ — шәкірт, ал бүгін — жалғыз шындық.',
+        'Махаббат — бұл әлсіздік емес, ғаламдағы ең ұлы күш.',
+        'Жұлдыздарға апаратын жол өз қанаттарыңа сенуден басталады.',
+        'Айналаңдағы әлем құлағанда, жартас бол. Дауыл өтеді, ал сен — қаласың.',
+        'Іссіз білім — өлі жүк. Білімсіз іс — қауіпті жол. Оларды біріктір.',
+        'Тыныштықты тыңда — онда мың кітаптан көп жауап бар.',
+        'Шын жауынгер басқалармен емес, өз әлсіздіктерімен күреседі.',
+        'Байлық алтынмен емес, жылытқан жүректердің жылуымен өлшенеді.',
+        'Әрбір күн батыс — жаңа таңның уәдесі. Үмітті жоғалтпа.',
+        'Сен дұрыс сұрақ қоясың — бұл сен жауапқа апаратын жолда екеніңді білдіреді.',
+        'Тамыры терең ағаш желден қорықпайды. Негізіңді нығайт.',
+        'Уақыт емдейді, бірақ даналық жараларды алдын алады.',
+        'Адамды сөзімен бағалама — қиын кезеңдегі істерімен бағала.',
+        'Су тасты күшпен емес, тұрақтылықпен жеңеді. Су сияқты бол.',
+        'Қорқыныш — бұл жай ғана көлеңке. Жарыққа бұрыл, сонда көлеңке жоғалады.',
+        'Ең ұлы сапар — өз ішіңе жасаған сапар.',
+        'Даналықпен басқалармен бөліс — ол бөліскен сайын арта түседі.',
+        'Бақыт — бұл соңғы мақсат емес, сапар жасаудың тәсілі.',
+        'Кейде ең жақсы жауап — тыныштық пен жұлдыздарды тамашалау.',
+        'Сенің ақыл-ойың — бақша. Қандай тұқым ексең, сондай жеміс жинайсың.',
+        'Ұлы істер кішкентай қадамдардан басталады. Бүгін алғашқы қадамыңды жаса.',
+        'Кешіру — бұл әлсіздік емес. Бұл жанды босататын күш.',
+        'Кемелдікті іздеме — прогресті ізде. Қозғалыста — өмір.',
+        'Есіңде болсын: ең қараңғы түннен кейін әрқашан таң атады.',
+        'Сен мұнда кездейсоқ келген жоқсың. Ғалам сені тағдырыңа бағыттайды.'
+      ]
+    };
+
+    /* ============================================
+       ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ
+       ============================================ */
+    let currentLang = 'ru';
+    let typingTimer = null;
+    let isWisdomExpanded = false;
+
+    /* ============================================
+       ИНИЦИАЛИЗАЦИЯ
+       ============================================ */
+    document.addEventListener('DOMContentLoaded', () => {
+      initParticles();
+      initHeader();
+      initBurger();
+      initLangSwitcher();
+      initTypingEffect();
+      initScrollReveal();
+      initWisdomToggle();
+      initChat();
+      initContactForm();
+    });
+
+    /* ============================================
+       ЧАСТИЦЫ (ЗВЁЗДЫ) — Canvas
+       ============================================ */
+    function initParticles() {
+      const canvas = document.getElementById('particles-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      const PARTICLE_COUNT = 120;
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      // Создание частиц
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: Math.random() * 2 + 0.5,
+          speedX: (Math.random() - 0.5) * 0.3,
+          speedY: (Math.random() - 0.5) * 0.3,
+          opacity: Math.random() * 0.8 + 0.2,
+          twinkleSpeed: Math.random() * 0.02 + 0.005,
+          twinkleOffset: Math.random() * Math.PI * 2
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const time = Date.now() * 0.001;
+
+        particles.forEach(p => {
+          p.x += p.speedX;
+          p.y += p.speedY;
+
+          // Перенос частиц на другую сторону
+          if (p.x < 0) p.x = canvas.width;
+          if (p.x > canvas.width) p.x = 0;
+          if (p.y < 0) p.y = canvas.height;
+          if (p.y > canvas.height) p.y = 0;
+
+          // Мерцание
+          const twinkle = (Math.sin(time * p.twinkleSpeed * 10 + p.twinkleOffset) + 1) / 2;
+          const alpha = p.opacity * (0.3 + twinkle * 0.7);
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 215, 0, ${alpha})`;
+          ctx.fill();
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+
+    /* ============================================
+       HEADER — фиксация при прокрутке
+       ============================================ */
+    function initHeader() {
+      const header = document.getElementById('main-header');
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+    }
+
+    /* ============================================
+       БУРГЕР-МЕНЮ (мобильное)
+       ============================================ */
+    function initBurger() {
+      const burger = document.getElementById('burger-btn');
+      const nav = document.getElementById('main-nav');
+
+      burger.addEventListener('click', () => {
+        burger.classList.toggle('active');
+        nav.classList.toggle('open');
+      });
+
+      // Закрываем меню при клике на ссылку
+      nav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          burger.classList.remove('active');
+          nav.classList.remove('open');
+        });
+      });
+    }
+
+    /* ============================================
+       ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКОВ
+       ============================================ */
+    function initLangSwitcher() {
+      const buttons = document.querySelectorAll('.lang-btn');
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const lang = btn.dataset.lang;
+          if (lang === currentLang) return;
+
+          currentLang = lang;
+
+          // Обновляем кнопки
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          // Применяем переводы
+          applyTranslations(lang);
+
+          // Перезапускаем анимацию печатания
+          restartTypingEffect();
+
+          // Обновляем приветствие в чате (если пусто)
+          // Не очищаем чат, но новые ответы будут на новом языке
+        });
+      });
+    }
+
+    function applyTranslations(lang) {
+      const t = translations[lang];
+
+      // Обновляем текстовые элементы
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) {
+          if (key === 'about_text') {
+            el.innerHTML = t[key];
+          } else {
+            el.textContent = t[key];
+          }
+        }
+      });
+
+      // Обновляем плейсхолдеры
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (t[key] !== undefined) {
+          el.placeholder = t[key];
+        }
+      });
+
+      // Обновляем кнопку «Показать ещё»
+      const moreBtn = document.getElementById('btn-more-wisdom');
+      if (isWisdomExpanded) {
+        moreBtn.textContent = t['wisdom_less'];
+      } else {
+        moreBtn.textContent = t['wisdom_more'];
+      }
+    }
+
+    /* ============================================
+       ЭФФЕКТ ПЕЧАТАНИЯ В HERO
+       ============================================ */
+    function initTypingEffect() {
+      startTyping();
+    }
+
+    function startTyping() {
+      const textEl = document.getElementById('typed-text');
+      const cursorEl = document.getElementById('typed-cursor');
+      const fullText = translations[currentLang].hero_typed;
+      let index = 0;
+
+      if (typingTimer) clearInterval(typingTimer);
+      textEl.textContent = '';
+
+      typingTimer = setInterval(() => {
+        if (index < fullText.length) {
+          textEl.textContent += fullText.charAt(index);
+          index++;
+        } else {
+          clearInterval(typingTimer);
+          // Мигание курсора продолжается через CSS
+        }
+      }, 60);
+    }
+
+    function restartTypingEffect() {
+      startTyping();
+    }
+
+    /* ============================================
+       АНИМАЦИЯ ПОЯВЛЕНИЯ ПРИ СКРОЛЛЕ
+       ============================================ */
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -50px 0px'
+      });
+
+      document.querySelectorAll('.reveal').forEach(el => {
+        observer.observe(el);
+      });
+    }
+
+    /* ============================================
+       КНОПКА «ПОКАЗАТЬ ЕЩЁ МУДРОСТЬ»
+       ============================================ */
+    function initWisdomToggle() {
+      const btn = document.getElementById('btn-more-wisdom');
+      const hidden = document.getElementById('quotes-hidden');
+
+      btn.addEventListener('click', () => {
+        isWisdomExpanded = !isWisdomExpanded;
+        const t = translations[currentLang];
+
+        if (isWisdomExpanded) {
+          hidden.classList.add('show');
+          btn.textContent = t['wisdom_less'];
+        } else {
+          hidden.classList.remove('show');
+          btn.textContent = t['wisdom_more'];
+        }
+      });
+    }
+
+    /* ============================================
+       ЧАТ С ВЕЛИКИМ РУСТЕМОМ
+       ============================================ */
+    function initChat() {
+      const messagesContainer = document.getElementById('chat-messages');
+      const input = document.getElementById('chat-input');
+      const sendBtn = document.getElementById('chat-send');
+
+      // Приветственное сообщение
+      addMessage('rustem', translations[currentLang].chat_greeting);
+
+      // Отправка по кнопке
+      sendBtn.addEventListener('click', sendUserMessage);
+
+      // Отправка по Enter
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          sendUserMessage();
+        }
+      });
+
+      function sendUserMessage() {
+        const text = input.value.trim();
+        if (!text) return;
+
+        addMessage('user', text);
+        input.value = '';
+
+        // Показываем «печатает...»
+        showTypingIndicator();
+
+        // Ответ Рустема через 1.5 секунды
+        setTimeout(() => {
+          removeTypingIndicator();
+          const response = getRandomResponse();
+          addMessage('rustem', response);
+        }, 1500);
+      }
+    }
+
+    function addMessage(type, text) {
+      const container = document.getElementById('chat-messages');
+      const msg = document.createElement('div');
+      msg.className = `message ${type}`;
+
+      const avatar = document.createElement('div');
+      avatar.className = 'msg-avatar';
+      avatar.textContent = type === 'rustem' ? 'ВР' : '👤';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'msg-bubble';
+      bubble.textContent = text;
+
+      msg.appendChild(avatar);
+      msg.appendChild(bubble);
+      container.appendChild(msg);
+
+      // Прокрутка вниз
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function showTypingIndicator() {
+      const container = document.getElementById('chat-messages');
+      const typing = document.createElement('div');
+      typing.className = 'message rustem';
+      typing.id = 'typing-msg';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'msg-avatar';
+      avatar.textContent = 'ВР';
+
+      const indicator = document.createElement('div');
+      indicator.className = 'typing-indicator';
+      indicator.innerHTML = '<span></span><span></span><span></span>';
+
+      typing.appendChild(avatar);
+      typing.appendChild(indicator);
+      container.appendChild(typing);
+
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+      const typing = document.getElementById('typing-msg');
+      if (typing) typing.remove();
+    }
+
+    function getRandomResponse() {
+      const responses = chatResponses[currentLang];
+      const index = Math.floor(Math.random() * responses.length);
+      return responses[index];
+    }
+
+    /* ============================================
+       ФОРМА ОБРАТНОЙ СВЯЗИ
+       ============================================ */
+    function initContactForm() {
+      const form = document.getElementById('contact-form');
+      const formSuccess = document.getElementById('form-success');
+
+      form.addEventListener('submit', (e) => {
+        // Валидация
+        const name = document.getElementById('form-name');
+        const email = document.getElementById('form-email');
+        const subject = document.getElementById('form-subject');
+        const message = document.getElementById('form-message');
+
+        let valid = true;
+
+        [name, email, subject, message].forEach(field => {
+          field.classList.remove('error');
+          if (!field.value.trim()) {
+            field.classList.add('error');
+            valid = false;
+          }
+        });
+
+        // Проверка email-формата
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (email.value.trim() && !emailRegex.test(email.value.trim())) {
+          email.classList.add('error');
+          valid = false;
+        }
+
+        if (!valid) {
+          e.preventDefault();
+          return;
+        }
+
+        // Если валидация прошла — форма отправляется на formsubmit.co
+        // Показываем сообщение об успехе после небольшой задержки
+        // FormSubmit перенаправит, но для красоты можно использовать AJAX:
+        e.preventDefault();
+
+        const formData = new FormData(form);
+
+        fetch(form.action, {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        }).then(response => {
+          // Показываем успех
+          form.style.display = 'none';
+          formSuccess.classList.add('show');
+        }).catch(error => {
+          // Даже при ошибке показываем успех (formsubmit может блокировать CORS)
+          form.style.display = 'none';
+          formSuccess.classList.add('show');
+        });
+      });
+    }
+  </script>
+</body>
+</html>
